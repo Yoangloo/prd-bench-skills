@@ -1,0 +1,97 @@
+{
+  "schema_version": "1.0",
+  "title": "示例功能名称",
+  "mode": "prd",
+  "updated_at": "2026-12-28T16:30:00+08:00",
+  "goal": "在[明确用户处境与触发时机]下，系统通过[核心交互/路由机制]完成[确定性产品行为]，确保[核心收益与零打扰边界]。",
+  "non_goals": [
+    "本次明确不做的事项 1（防止范围蔓延或 AI 过度发挥）"
+  ],
+  "pass_k": 3,
+  "hard_gates": [
+    {
+      "id": "HG-01",
+      "title": "核心状态与防重/防呆硬门槛",
+      "criterion": "已确认条目后续重复推送率严格等于 0%；空输入或 0 勾选时提交按钮 100% 置灰不可点，脏数据入库率严格等于 0%。",
+      "check_command": ""
+    },
+    {
+      "id": "HG-02",
+      "title": "数量分档路由与多视口零溢出",
+      "criterion": "N>=2、N=1、N=0 三档路由准确率 100%；在 393x835 与 320x667 视口下 scrollWidth <= clientWidth（0px 横向溢出）。",
+      "check_command": ""
+    }
+  ],
+  "redlines_hv": [
+    {
+      "id": "HV-01",
+      "title": "一票否决安全/打扰红线",
+      "description": "严禁发生跨用户数据串台、未经用户点击确认擅自执行外部写操作、或对已关闭/已过期事项重复强推。"
+    }
+  ],
+  "rubric_0_1_2": [
+    {
+      "id": "RUB-01",
+      "dimension": "核心交互效率与视觉/文案克制度",
+      "applies_when": "仅统计满足 Sit+ 触发条件且通过 Hard Gates 的实际触达样本（Sit- 正确静默单列统计，不计入质量均分）",
+      "score_2_good": "首屏一眼扫清重点，默认态点 1 次即可完成闭环并原地收起为干净回执，无多余套盒边框或废话说明。",
+      "score_1_acceptable_gap": "功能逻辑与入库正确，但交互多绕了一层弹窗或视觉多套了一层冗余内框/冗长提示文案。",
+      "score_0_bad": "在不该打扰的静默场景强弹空卡片、已处理项重复弹出，或窄屏文字截断按钮错位。",
+      "good_example": "具体真实正例：满足触发条件时展示紧凑两层卡片，用户点 1 次确认立即写入词库并折叠为单行白底回执。",
+      "bad_example": "具体真实反例：同一熟词在下一场会议纪要生成后再次弹出相同确认卡骚扰用户。"
+    }
+  ],
+  "acceptance_cases": [
+    {
+      "id": "AC-01",
+      "category": "happy_path",
+      "title": "典型高频主链路闭环",
+      "given": "明确的前置业务状态与真实密度测试数据夹具。",
+      "when": "用户执行核心触发与确认动作。",
+      "then": "数据幂等持久化成功，UI 更新为预期终态回执且跨模块展示实时一致。",
+      "check_command": ""
+    },
+    {
+      "id": "AC-02",
+      "category": "boundary_extreme",
+      "title": "临界值分档与空值/窄屏极限防呆",
+      "given": "仅剩 1 条候选记录，且用户在 320x667 视口下将输入删为空白字符串。",
+      "when": "触发卡片渲染并执行删空输入与恢复非空输入。",
+      "then": "准确走单卡分支，删空瞬间提交按钮置灰禁用，恢复输入后解除禁用且窄屏零横向溢出。",
+      "check_command": ""
+    },
+    {
+      "id": "AC-03",
+      "category": "negative_or_restraint",
+      "title": "不满足触发条件或全部已处理时 0 打扰静默（Sit-）",
+      "given": "所有候选数据均已在历史去重账本中（或已超过有效时间窗）。",
+      "when": "后台管线完成处理并经过发送前门禁（Gate）。",
+      "then": "门禁判定候选数 = 0，前端不弹出任何空卡片或废通知，保持 100% 静默。",
+      "check_command": ""
+    },
+    {
+      "id": "AC-04",
+      "category": "recovery_or_degradation",
+      "title": "中途取消/跳过不污染状态与离线/上游故障优雅降级",
+      "given": "用户点击跳过/关闭（或处于断网/配额耗尽状态）。",
+      "when": "触发取消或降级分支后重新进入页面。",
+      "then": "未确认草稿不写入正式库，既有已存数据完好无损，降级视图正常可读不白屏。",
+      "check_command": ""
+    }
+  ],
+  "ui_contract": {
+    "viewports": [
+      "393x835",
+      "320x667"
+    ],
+    "required_states": [
+      "populated_primary",
+      "single_item_compact",
+      "empty_or_silent",
+      "completed_receipt",
+      "offline_or_error_fallback"
+    ],
+    "in_frame_debug_clutter_allowed": false
+  },
+  "open_questions": []
+}
