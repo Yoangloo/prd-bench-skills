@@ -1,0 +1,4 @@
+interface:
+  display_name: "可运行交互雏形与 PRD 切图 (Interactive Prototype)"
+  short_description: "真实数据全状态机闭环原型 + 外置极端状态切换台 + 双视口实测与 @2x PRD 表内高清切图"
+  default_prompt: "基于当前需求构建状态完备的可运行交互原型（端内保持纯净线上 UI，外侧提供极端场景切换台），跑通 393×835 与 320×667 双视口校验并导出 @2x 表内高清切图。"
