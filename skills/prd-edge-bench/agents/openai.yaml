@@ -1,0 +1,4 @@
+interface:
+  display_name: "极端场景挑刺与 Bench 生成 (PRD Edge & Bench)"
+  short_description: "12维极端场景红队挑刺 + 四层好坏衡量 Bench/Rubric 生成与反 Slop 门禁"
+  default_prompt: "用 12 维极端场景矩阵挑刺当前产品方案，收敛关键分叉后输出结构化 bench.json（含 Hard Gates、一票否决红线、0/1/2 好坏标尺与四类黄金验收用例）并跑通 strict-lock 门禁。"
